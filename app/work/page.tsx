@@ -157,7 +157,7 @@ export default async function WorkPage() {
 
       {/* Interactive Filterable Gallery */}
       <section className="work-gallery-section py-12 px-6 sm:px-12 max-w-7xl mx-auto">
-        <WorkGalleryView projects={showcaseProjects} initialCategory="All" showSearch={true} />
+        <WorkGalleryView projects={showcaseProjects} showSearch={true} />
       </section>
 
       {/* Bottom Conversion Section */}
