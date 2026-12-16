@@ -29,12 +29,13 @@ export async function generateMetadata({
 
   if (!service) {
     return {
-      title: `Architectural Service — ${siteData.settings.studioName || 'SYLEN DESIGNS'}`,
+      title: 'Architectural Service — Sylen Designs',
     }
   }
 
-  const studioName = siteData.settings.studioName || 'SYLEN DESIGNS'
-  const title = `${service.seoTitle} | ${studioName}`
+  const studioName = 'Sylen Designs'
+  const serviceTitle = service.seoTitle?.trim() || service.title?.trim() || 'Architectural Service'
+  const title = `${serviceTitle} | ${studioName}`
   const description = service.seoDescription
   const canonicalUrl = `https://sylendesign.com/services/${service.slug}`
   const ogImage = siteData.settings.mainLogoUrl || '/icon.png'

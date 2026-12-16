@@ -17,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const servicesSeo = siteData.seo?.services
   const title =
     servicesSeo?.seoTitle?.trim() ||
-    `Architectural Services — Residential, Interior & Exterior Practice | ${studioName}`
+    'Architectural Services | Sylen Designs'
   const description =
     servicesSeo?.metaDescription?.trim() ||
     'Comprehensive architectural services by Sylen Designs: modern residential architecture, luxury villa design, interior environments, exterior facades, and landscape integration in Kerala, India, and worldwide.'
@@ -49,7 +49,7 @@ export async function generateMetadata(): Promise<Metadata> {
       title: servicesSeo?.ogTitle?.trim() || title,
       description: servicesSeo?.ogDescription?.trim() || description,
       url: canonicalUrl,
-      siteName: 'SYLEN DESIGNS',
+      siteName: 'Sylen Designs',
       type: 'website',
       images: [
         {

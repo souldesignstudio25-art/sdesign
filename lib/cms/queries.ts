@@ -49,6 +49,10 @@ function mergeSettings(doc: any): CmsWebsiteSettings {
   return {
     ...DEFAULT_SETTINGS,
     ...stripped,
+    mainLogoUrl: resolveMediaUrl(stripped.mainLogoUrl ?? DEFAULT_SETTINGS.mainLogoUrl),
+    lightLogoUrl: resolveMediaUrl(stripped.lightLogoUrl ?? DEFAULT_SETTINGS.lightLogoUrl),
+    darkLogoUrl: resolveMediaUrl(stripped.darkLogoUrl ?? DEFAULT_SETTINGS.darkLogoUrl),
+    faviconUrl: resolveMediaUrl(stripped.faviconUrl ?? DEFAULT_SETTINGS.faviconUrl),
     brandColors: {
       ...DEFAULT_SETTINGS.brandColors,
       ...(stripped.brandColors || {}),
@@ -146,7 +150,12 @@ async function fetchPublicSiteData(): Promise<PublicSiteData> {
     const seoMap: Record<string, CmsSeoSetting> = { ...DEFAULT_SEO }
     for (const doc of seoDocs) {
       const s = stripMongoId<CmsSeoSetting>(doc)
-      if (s.pageKey) seoMap[s.pageKey] = s
+      if (s.pageKey) {
+        seoMap[s.pageKey] = {
+          ...s,
+          ...(s.ogImage ? { ogImage: resolveMediaUrl(s.ogImage) } : {}),
+        }
+      }
     }
 
     const studioInfo = studioDoc ? stripMongoId<CmsStudioInfo>(studioDoc) : DEFAULT_STUDIO_INFO

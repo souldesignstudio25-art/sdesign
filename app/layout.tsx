@@ -54,7 +54,7 @@ export async function generateMetadata(): Promise<Metadata> {
       title: homeSeo?.ogTitle || title,
       description: homeSeo?.ogDescription || description,
       url: 'https://sylendesign.com/',
-      siteName: 'SYLEN DESIGNS',
+      siteName: 'Sylen Designs',
       type: 'website',
       images: [ogImage],
     },
@@ -78,7 +78,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   const organizationJson = JSON.stringify({
     '@context': 'https://schema.org',
     '@type': ['ArchitecturalFirm', 'ProfessionalService'],
-    name: 'SYLEN DESIGNS',
+    name: 'Sylen Designs',
     alternateName: 'Sylen Designs',
     url: 'https://sylendesign.com',
     logo: 'https://sylendesign.com/icon.png',

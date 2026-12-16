@@ -48,7 +48,7 @@ export async function generateMetadata(): Promise<Metadata> {
       title: workSeo?.ogTitle?.trim() || title,
       description: workSeo?.ogDescription?.trim() || description,
       url: canonicalUrl,
-      siteName: 'SYLEN DESIGNS',
+      siteName: 'Sylen Designs',
       type: 'website',
       images: [
         {
