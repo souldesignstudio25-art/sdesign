@@ -29,7 +29,7 @@ export const ARCHITECTURAL_SERVICES: DetailedService[] = [
     title: 'Residential Architecture & Private Villa Design',
     shortTitle: 'Residential Architecture',
     kicker: 'SERVICE DISCIPLINE ( 01 )',
-    seoTitle: ' DESIGNS',
+    seoTitle: 'Residential Architecture & Custom Homes',
     seoDescription:
       'Sylen Designs is a modern residential architecture firm designing luxury villas, custom private residences, and minimalist homes. Contextual, climate-responsive, and enduring.',
     leadParagraph:
@@ -111,7 +111,7 @@ export const ARCHITECTURAL_SERVICES: DetailedService[] = [
     title: 'Interior Architecture & Spatial Curation',
     shortTitle: 'Interior Architecture',
     kicker: 'SERVICE DISCIPLINE ( 02 )',
-    seoTitle: ' DESIGNS',
+    seoTitle: 'Interior Architecture & Spatial Curation',
     seoDescription:
       'Bespoke interior architecture firm specializing in spatial curation, custom millwork, tactile materials, and integrated architectural lighting design.',
     leadParagraph:
@@ -188,7 +188,7 @@ export const ARCHITECTURAL_SERVICES: DetailedService[] = [
     title: 'Exterior Architecture & Building Facade Design',
     shortTitle: 'Exterior Architecture',
     kicker: 'SERVICE DISCIPLINE ( 03 )',
-    seoTitle: ' DESIGNS',
+    seoTitle: 'Exterior Architecture & Facade Design',
     seoDescription:
       'Architectural exterior design, high-performance facade engineering, and modern building elevation design by Sylen Designs architecture studio.',
     leadParagraph:
@@ -259,7 +259,7 @@ export const ARCHITECTURAL_SERVICES: DetailedService[] = [
     title: 'Landscape Architecture & Spatial Integration',
     shortTitle: 'Landscape Architecture',
     kicker: 'SERVICE DISCIPLINE ( 04 )',
-    seoTitle: ' DESIGNS',
+    seoTitle: 'Landscape Architecture & Outdoor Spaces',
     seoDescription:
       'Context-sensitive landscape architecture, courtyard design, reflection pools, and outdoor living environments integrated seamlessly with built structures.',
     leadParagraph:
@@ -330,7 +330,7 @@ export const ARCHITECTURAL_SERVICES: DetailedService[] = [
     title: 'Commercial & Hospitality Architecture',
     shortTitle: 'Commercial & Hospitality',
     kicker: 'SERVICE DISCIPLINE ( 05 )',
-    seoTitle: ' DESIGNS',
+    seoTitle: 'Commercial & Hospitality Architecture',
     seoDescription:
       'Contemporary commercial architecture firm creating boutique hospitality estates, creative work studios, and contemplative commercial environments.',
     leadParagraph:
@@ -401,7 +401,7 @@ export const ARCHITECTURAL_SERVICES: DetailedService[] = [
     title: 'Renovation, Restoration & Adaptive Reuse',
     shortTitle: 'Renovation & Reuse',
     kicker: 'SERVICE DISCIPLINE ( 06 )',
-    seoTitle: ' DESIGNS',
+    seoTitle: 'Renovation & Adaptive Reuse Architecture',
     seoDescription:
       'Specialized architectural renovation, historic building restoration, and adaptive reuse architecture. Preserving heritage while introducing modern comfort.',
     leadParagraph:

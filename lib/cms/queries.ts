@@ -165,9 +165,19 @@ async function fetchPublicSiteData(): Promise<PublicSiteData> {
     const projects = rawProjects.map((p) => ({
       ...p,
       mainImage: resolveMediaUrl(p.mainImage),
+      thumbnailImage: p.thumbnailImage ? resolveMediaUrl(p.thumbnailImage) : p.thumbnailImage,
       videoUrl: p.videoUrl ? resolveMediaUrl(p.videoUrl) : p.videoUrl,
       videoPosterUrl: p.videoPosterUrl ? resolveMediaUrl(p.videoPosterUrl) : p.videoPosterUrl,
       images: Array.isArray(p.images) ? p.images.map((img) => resolveMediaUrl(img)) : p.images,
+      galleryImages: Array.isArray(p.galleryImages)
+        ? p.galleryImages.map((g) => ({
+            ...g,
+            url: resolveMediaUrl(g.url),
+            ...(g.posterUrl && !g.posterUrl.includes('cloudinary.com')
+              ? { posterUrl: resolveMediaUrl(g.posterUrl) }
+              : { posterUrl: undefined }),
+          }))
+        : p.galleryImages,
     }))
 
     const rawHomepage = homepageDoc ? stripMongoId<CmsHomepageContent>(homepageDoc) : DEFAULT_HOMEPAGE
