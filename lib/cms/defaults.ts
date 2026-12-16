@@ -480,33 +480,33 @@ export const DEFAULT_NAVIGATION: CmsNavItem[] = [
 export const DEFAULT_SEO: Record<string, CmsSeoSetting> = {
   home: {
     pageKey: 'home',
-    seoTitle: 'SYLEN DESIGNS | Architecture, Exteriors, Interiors, Firms & Studio',
+    seoTitle: 'Sylen Designs | Architecture, Exteriors, Interiors & Firms',
     metaDescription:
       'Sylen Designs is an independent architecture and design studio based in Kerala, India, specialising in architectural design, exterior design, interior architecture, landscape architecture and 3D architectural visualization.',
     ogImage: '/icon.png',
-    ogTitle: 'SYLEN DESIGNS | Architecture, Exteriors, Interiors, Firms & Studio',
+    ogTitle: 'Sylen Designs | Architecture, Exteriors, Interiors & Firms',
     ogDescription:
       'Sylen Designs is an independent architecture and design studio based in Kerala, India, specialising in architectural design, exterior design, interior architecture, landscape architecture and 3D architectural visualization.',
     canonicalUrl: 'https://sylendesign.com/',
   },
   work: {
     pageKey: 'work',
-    seoTitle: 'Architecture Portfolio & Selected Works | SYLEN DESIGNS',
+    seoTitle: 'Architecture Portfolio & Selected Works | Sylen Designs',
     metaDescription:
       'Explore selected architectural case studies by Sylen Designs: modern luxury residences, contemporary villas, cultural spaces, and bespoke interior architecture in Kerala, India, and worldwide.',
     ogImage: '/icon.png',
-    ogTitle: 'Architecture Portfolio & Selected Works | SYLEN DESIGNS',
+    ogTitle: 'Architecture Portfolio & Selected Works | Sylen Designs',
     ogDescription:
       'Explore selected architectural case studies by Sylen Designs: modern luxury residences, contemporary villas, cultural spaces, and bespoke interior architecture in Kerala, India, and worldwide.',
     canonicalUrl: 'https://sylendesign.com/work',
   },
   services: {
     pageKey: 'services',
-    seoTitle: 'Architectural Services — Residential, Interior & Exterior Practice | SYLEN DESIGNS',
+    seoTitle: 'Architectural Services — Residential, Interior & Exterior Practice | Sylen Designs',
     metaDescription:
       'Comprehensive architectural services by Sylen Designs: modern residential architecture, luxury villa design, interior architecture, exterior elevations, and landscape spatial design.',
     ogImage: '/icon.png',
-    ogTitle: 'Architectural Services — Residential, Interior & Exterior Practice | SYLEN DESIGNS',
+    ogTitle: 'Architectural Services — Residential, Interior & Exterior Practice | Sylen Designs',
     ogDescription:
       'Comprehensive architectural services by Sylen Designs: modern residential architecture, luxury villa design, interior architecture, exterior elevations, and landscape spatial design.',
     canonicalUrl: 'https://sylendesign.com/services',

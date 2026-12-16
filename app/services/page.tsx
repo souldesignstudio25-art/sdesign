@@ -13,7 +13,7 @@ export const dynamic = 'force-dynamic'
 
 export async function generateMetadata(): Promise<Metadata> {
   const siteData = await getPublicSiteData()
-  const studioName = siteData.settings.studioName || 'SYLEN DESIGNS'
+  const studioName = siteData.settings.studioName || 'Sylen Designs'
   const servicesSeo = siteData.seo?.services
   const title =
     servicesSeo?.seoTitle?.trim() ||
@@ -78,13 +78,13 @@ const SERVICE_ICONS: Record<string, React.ReactNode> = {
 
 export default async function ServicesIndexPage() {
   const siteData = await getPublicSiteData()
-  const studioName = siteData.settings.studioName || 'SYLEN DESIGNS'
+  const studioName = siteData.settings.studioName || 'Sylen Designs'
   const services = getAllServices()
 
   const servicesStructuredData = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    name: 'Architectural Design Services — SYLEN DESIGNS',
+    name: 'Architectural Design Services — Sylen Designs',
     url: 'https://sylendesign.com/services',
     description:
       'Full-scope architectural consultancy, luxury residential architecture, interior environments, facade engineering, and landscape spatial design.',

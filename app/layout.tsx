@@ -13,7 +13,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const data = await getPublicSiteData()
   const homeSeo = data.seo?.home
   const title =
-    homeSeo?.seoTitle || 'SYLEN Design | Architecture, Exteriors, Interiors, Firms & Studio'
+    homeSeo?.seoTitle || 'Sylen Designs | Architecture, Exteriors, Interiors & Firms'
   const description =
     homeSeo?.metaDescription ||
     'Sylen Design is an independent architecture and design studio based in Kerala, India, specialising in architectural design, exterior design, interior architecture, landscape architecture and 3D architectural visualization.'

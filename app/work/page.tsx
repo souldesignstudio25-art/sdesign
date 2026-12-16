@@ -13,7 +13,7 @@ export const dynamic = 'force-dynamic'
 
 export async function generateMetadata(): Promise<Metadata> {
   const siteData = await getPublicSiteData()
-  const studioName = siteData.settings.studioName || 'SYLEN DESIGNS'
+  const studioName = siteData.settings.studioName || 'Sylen Designs'
   const workSeo = siteData.seo?.work
   const title =
     workSeo?.seoTitle?.trim() || `Architecture Portfolio & Selected Works | ${studioName}`
@@ -68,7 +68,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function WorkPage() {
   const siteData = await getPublicSiteData()
-  const studioName = siteData.settings.studioName || 'SYLEN DESIGNS'
+  const studioName = siteData.settings.studioName || 'Sylen Designs'
 
   const showcaseProjects: Project[] = (siteData.projects || []).map((p) => ({
     slug: p.slug,
