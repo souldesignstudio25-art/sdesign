@@ -1,6 +1,7 @@
 import { cache } from 'react'
 import { revalidatePath } from 'next/cache'
 import { getMongoDb } from '@/lib/mongodb/client'
+import { resolveMediaUrl } from '@/lib/storage/b2'
 import {
   DEFAULT_FOUNDER_INFO,
   DEFAULT_HOMEPAGE,
@@ -151,14 +152,33 @@ async function fetchPublicSiteData(): Promise<PublicSiteData> {
     const studioInfo = studioDoc ? stripMongoId<CmsStudioInfo>(studioDoc) : DEFAULT_STUDIO_INFO
     const founder: CmsFounderInfo = studioInfo.founder || DEFAULT_FOUNDER_INFO
 
+    const rawProjects = projectDocs.map((d) => stripMongoId<CmsProject>(d))
+    const projects = rawProjects.map((p) => ({
+      ...p,
+      mainImage: resolveMediaUrl(p.mainImage),
+      videoUrl: p.videoUrl ? resolveMediaUrl(p.videoUrl) : p.videoUrl,
+      videoPosterUrl: p.videoPosterUrl ? resolveMediaUrl(p.videoPosterUrl) : p.videoPosterUrl,
+      images: Array.isArray(p.images) ? p.images.map((img) => resolveMediaUrl(img)) : p.images,
+    }))
+
+    const rawHomepage = homepageDoc ? stripMongoId<CmsHomepageContent>(homepageDoc) : DEFAULT_HOMEPAGE
+    const homepage: CmsHomepageContent = {
+      ...rawHomepage,
+      heroImageUrl: resolveMediaUrl(rawHomepage.heroImageUrl),
+      heroVideoUrl: resolveMediaUrl(rawHomepage.heroVideoUrl),
+      heroPosterUrl: resolveMediaUrl(rawHomepage.heroPosterUrl),
+      approachImageUrl: resolveMediaUrl(rawHomepage.approachImageUrl),
+      approachVideoUrl: resolveMediaUrl(rawHomepage.approachVideoUrl),
+    }
+
     const result: PublicSiteData = {
-      projects: projectDocs.map((d) => stripMongoId<CmsProject>(d)),
+      projects,
       services: serviceDocs.map((d) => stripMongoId<CmsService>(d)),
       studioInfo,
       founder,
       testimonials: testimonialDocs.map((d) => stripMongoId<CmsTestimonial>(d)),
       settings: mergeSettings(settingsDoc),
-      homepage: homepageDoc ? stripMongoId<CmsHomepageContent>(homepageDoc) : DEFAULT_HOMEPAGE,
+      homepage,
       navigation: navDocs.map((d) => stripMongoId<CmsNavItem>(d)),
       seo: seoMap,
     }

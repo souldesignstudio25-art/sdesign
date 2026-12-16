@@ -2,6 +2,14 @@ import { NextResponse } from 'next/server'
 import { withAdminDb } from '@/lib/cms/api-helpers'
 import { logAdminActivity } from '@/lib/cms/queries'
 import { uploadMediaBuffer, deleteMediaAsset, type UploadedMediaResult } from '@/lib/storage/cloudinary'
+import {
+  isB2Configured,
+  validateB2MediaFile,
+  buildB2ObjectKey,
+  uploadB2Buffer,
+  deleteB2Object,
+  extractB2Key,
+} from '@/lib/storage/b2'
 import { getCloudinaryVideoThumbnail } from '@/lib/storage/video-thumbnails'
 
 export const dynamic = 'force-dynamic'
@@ -53,19 +61,35 @@ export async function POST(request: Request) {
         url.split('/').pop()?.split('?')[0] ||
         `asset-${Date.now()}`
 
+      const mimeType = String(body.mimeType || (isVideo ? 'video/mp4' : 'image/jpeg')).trim()
+      const fileSize = typeof body.fileSize === 'number' ? body.fileSize : 0
+
+      if (extractB2Key(String(body.storagePath || url))) {
+        const validation = validateB2MediaFile({
+          mimeType,
+          fileSize: fileSize > 0 ? fileSize : undefined,
+          isVideo,
+        })
+        if (!validation.valid) {
+          return NextResponse.json({ error: validation.error }, { status: 400 })
+        }
+      }
+
       const now = new Date().toISOString()
       const asset = {
         id: `med-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
         type: isVideo ? 'video' : 'image',
-        publicId: body.publicId || null,
+        publicId: body.publicId || body.storagePath || url,
         storagePath: body.storagePath || url,
         publicUrl: url,
         posterUrl:
           body.posterUrl ||
-          (isVideo ? getCloudinaryVideoThumbnail(url, 1.5) || (url.includes('cloudinary.com') ? url.replace(/\.[^.]+$/, '.jpg') : null) : null),
+          (isVideo && url.includes('cloudinary.com')
+            ? getCloudinaryVideoThumbnail(url, 1.5) || url.replace(/\.[^.]+$/, '.jpg')
+            : null),
         fileName,
-        mimeType: body.mimeType || (isVideo ? 'video/mp4' : 'image/jpeg'),
-        fileSize: typeof body.fileSize === 'number' ? body.fileSize : 0,
+        mimeType,
+        fileSize,
         width: typeof body.width === 'number' ? body.width : null,
         height: typeof body.height === 'number' ? body.height : null,
         duration: typeof body.duration === 'number' ? body.duration : null,
@@ -96,12 +120,43 @@ export async function POST(request: Request) {
     }
 
     const buffer = Buffer.from(await file.arrayBuffer())
-    const uploaded: UploadedMediaResult = await uploadMediaBuffer({
-      buffer,
-      fileName: file.name,
-      mimeType: file.type || 'application/octet-stream',
-      altText,
-    })
+    const mimeType = file.type || 'application/octet-stream'
+    const isVideo = mimeType.toLowerCase().startsWith('video/')
+    let uploaded: UploadedMediaResult
+
+    if (isB2Configured()) {
+      const validation = validateB2MediaFile({
+        mimeType,
+        fileSize: buffer.length,
+        isVideo,
+      })
+      if (!validation.valid) {
+        return NextResponse.json({ error: validation.error }, { status: 400 })
+      }
+      const key = buildB2ObjectKey(isVideo ? 'video' : 'image', file.name)
+      const b2Res = await uploadB2Buffer({ buffer, key, contentType: mimeType })
+      uploaded = {
+        url: b2Res.publicUrl,
+        publicId: '',
+        storagePath: b2Res.key,
+        type: isVideo ? 'video' : 'image',
+        mimeType,
+        fileName: file.name,
+        fileSize: buffer.length,
+        width: null,
+        height: null,
+        duration: null,
+        posterUrl: null,
+        altText: altText.trim() || file.name.replace(/\.[^.]+$/, ''),
+      }
+    } else {
+      uploaded = await uploadMediaBuffer({
+        buffer,
+        fileName: file.name,
+        mimeType,
+        altText,
+      })
+    }
 
     const now = new Date().toISOString()
     const asset = {
@@ -294,10 +349,15 @@ export async function DELETE(request: Request) {
     )
   }
 
-  // Delete from Cloudinary or local storage
-  const publicId = String(asset.publicId || asset.storagePath || '')
-  const type = asset.type === 'video' ? 'video' : 'image'
-  await deleteMediaAsset(publicId, type)
+  // Delete from Backblaze B2, Cloudinary, or local storage
+  const b2Key = extractB2Key(String(asset.storagePath || asset.publicUrl || ''))
+  if (b2Key && isB2Configured()) {
+    await deleteB2Object(b2Key)
+  } else {
+    const publicId = String(asset.publicId || asset.storagePath || '')
+    const type = asset.type === 'video' ? 'video' : 'image'
+    await deleteMediaAsset(publicId, type)
+  }
 
   await db.collection('media').deleteOne({ id })
   await logAdminActivity(actor.email, 'deleted', 'media', String(asset.fileName || id))

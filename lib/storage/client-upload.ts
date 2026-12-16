@@ -33,27 +33,95 @@ export async function uploadClientMedia({
   const resourceType = isVideo ? 'video' : 'image'
   const cleanAlt = altText || file.name.replace(/\.[^.]+$/, '')
 
-  // Step 1: Check for Cloudinary direct upload signature
+  // Step 1: Check for direct upload signature (Backblaze B2 or Cloudinary)
   let signData: {
     configured: boolean
+    provider?: 'b2' | 'cloudinary'
+    uploadUrl?: string
+    key?: string
+    publicUrl?: string
+    contentType?: string
     cloudName?: string
     apiKey?: string
     timestamp?: number
     folder?: string
     signature?: string
     resourceType?: string
+    error?: string
   } | null = null
 
   try {
-    const signRes = await fetch(`/api/admin/media/sign?type=${resourceType}`)
-    if (signRes.ok) {
-      signData = await signRes.json()
+    const params = new URLSearchParams({
+      type: resourceType,
+      fileName: file.name,
+      mimeType: file.type || (isVideo ? 'video/mp4' : 'image/jpeg'),
+      fileSize: String(file.size),
+    })
+    const signRes = await fetch(`/api/admin/media/sign?${params.toString()}`)
+    const parsed = await signRes.json().catch(() => null)
+    if (!signRes.ok) {
+      throw new Error(parsed?.error || 'Upload validation failed.')
     }
-  } catch {
+    signData = parsed
+  } catch (err) {
+    if (err instanceof Error && err.message !== 'Failed to fetch') {
+      throw err
+    }
     // Continue to server fallback
   }
 
-  // Path A: Cloudinary Direct Upload (Bypasses Vercel's 4.5MB limit entirely!)
+  // Path A1: Backblaze B2 Direct Presigned PUT Upload (Bypasses Vercel's 4.5MB limit)
+  if (signData && signData.configured && signData.provider === 'b2' && signData.uploadUrl && signData.publicUrl) {
+    await new Promise<void>((resolve, reject) => {
+      const xhr = new XMLHttpRequest()
+      xhr.open('PUT', signData!.uploadUrl!)
+      xhr.setRequestHeader('Content-Type', signData!.contentType || file.type || 'application/octet-stream')
+
+      if (onProgress) {
+        xhr.upload.onprogress = (e) => {
+          if (e.lengthComputable) {
+            const percent = Math.round((e.loaded / e.total) * 100)
+            onProgress({ percent, loaded: e.loaded, total: e.total })
+          }
+        }
+      }
+
+      xhr.onload = () => {
+        if (xhr.status >= 200 && xhr.status < 300) {
+          resolve()
+        } else {
+          reject(new Error(`Backblaze B2 upload failed with status ${xhr.status}`))
+        }
+      }
+
+      xhr.onerror = () => reject(new Error('Network error during Backblaze B2 upload'))
+      xhr.send(file)
+    })
+
+    const regRes = await fetch('/api/admin/media', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        url: signData.publicUrl,
+        storagePath: signData.key,
+        type: resourceType,
+        fileName: file.name,
+        mimeType: file.type || (isVideo ? 'video/mp4' : 'image/jpeg'),
+        fileSize: file.size,
+        altText: cleanAlt,
+      }),
+    })
+
+    if (!regRes.ok) {
+      const errData = await regRes.json().catch(() => ({}))
+      throw new Error(errData.error || 'Failed to register uploaded B2 media.')
+    }
+
+    const regData = await regRes.json()
+    return regData.asset as CmsMediaAsset
+  }
+
+  // Path A2: Cloudinary Direct Upload (Bypasses Vercel's 4.5MB limit entirely!)
   if (signData && signData.configured && signData.cloudName && signData.signature) {
     const cldEndpoint = `https://api.cloudinary.com/v1_1/${signData.cloudName}/${signData.resourceType || 'auto'}/upload`
 
