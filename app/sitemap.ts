@@ -64,7 +64,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
     const images: string[] = []
     if (project.mainImage && typeof project.mainImage === 'string' && project.mainImage.trim()) {
-      images.push(project.mainImage.trim())
+      const img = project.mainImage.trim()
+      images.push(img.startsWith('/') ? `${BASE_URL}${img}` : img)
     }
 
     routes.push({
