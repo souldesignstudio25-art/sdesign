@@ -80,7 +80,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
     '@context': 'https://schema.org',
     '@type': ['ArchitecturalFirm', 'ProfessionalService'],
     name: 'Sylen Designs',
-    alternateName: 'Sylen Designs',
+    alternateName: 'Sylen Design',
     url: 'https://sylendesign.com',
     logo: 'https://sylendesign.com/icon.png',
     image: 'https://sylendesign.com/icon.png',
@@ -107,6 +107,14 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
       'Landscape Architecture',
       '3D Architectural Visualization & Rendering',
     ],
+  })
+
+  const websiteJson = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'Sylen Designs',
+    alternateName: 'Sylen Design',
+    url: 'https://sylendesign.com/',
   })
 
   const bodyStyle: Record<string, string> = {}
@@ -183,6 +191,10 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: organizationJson }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: websiteJson }}
         />
         <h1 className="sr-only">{data.settings.studioName} — Architecture Studio &amp; Residential Design</h1>
         <ArchitecturalLoaderProvider
