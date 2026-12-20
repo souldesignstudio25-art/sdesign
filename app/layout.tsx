@@ -6,6 +6,7 @@ import { ArchitecturalLoaderProvider } from '@/components/architectural-loader'
 import { MediaProtectionGuard } from '@/components/media-protection-guard'
 import { SiteAccessories } from '@/components/site-accessories'
 import { GoogleTagManager, GoogleTagManagerNoscript } from '@/components/analytics/google-analytics'
+import { UmamiAnalytics } from '@/components/analytics/umami-analytics'
 import { getPublicSiteData } from '@/lib/cms/queries'
 import './globals.css'
 
@@ -212,6 +213,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         />
         <MediaProtectionGuard />
         <GoogleTagManager />
+        <UmamiAnalytics />
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>

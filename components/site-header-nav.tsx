@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
+import { trackEvent } from '@/lib/analytics/umami'
 import { ArrowLeft, ArrowUpRight } from 'lucide-react'
 import { BrandLogo } from '@/components/brand-logo'
 import { HamburgerButton } from '@/components/motion/hamburger-button'
@@ -63,7 +64,11 @@ export function SiteHeaderNav({
 
           <HamburgerButton
             isOpen={isNavOpen}
-            onClick={() => setIsNavOpen(!isNavOpen)}
+            onClick={() => {
+              const next = !isNavOpen
+              trackEvent(next ? 'mobile_menu_open' : 'mobile_menu_close')
+              setIsNavOpen(next)
+            }}
           />
         </div>
       </header>
